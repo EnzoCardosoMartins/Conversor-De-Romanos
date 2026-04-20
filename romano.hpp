@@ -8,5 +8,6 @@ int conversor_simples(char c);
 bool validacao(char c, int cont);
 bool subtracao_valida(char atual, char prox);
 bool processar_logica(const std::string& romano, int& i, int& num, int& limite, char& ant, int atual, int prox);
+void para_maiuscula(std::string &s);
 
 #endif  // ROMANO_HPP_

@@ -1,9 +1,14 @@
 // Copyright 2026 Enzo Cardoso Martins
 #include "romano.hpp"
 #include <string>
+#include <algorithm>
+#include <cctype>
 
-int romano_para_arabico(const std::string& romano) {
-    if (romano.empty()) return -1;
+int romano_para_arabico(const std::string& romano_original) {
+    if (romano_original.empty()) return -1;
+    
+    std::string romano = romano_original;
+    para_maiuscula(romano);
 
     int num = 0;    // Numero convertido
     int cont = 0;   // Contador de repeticao
@@ -75,4 +80,10 @@ bool processar_logica(const std::string& romano, int& i, int& num, int& limite, 
         ant = romano[i];
     }
     return true;
+}
+
+void para_maiuscula(std::string &s) {
+    std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) {
+        return std::toupper(c);
+    });
 }
