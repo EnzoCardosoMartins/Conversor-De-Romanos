@@ -2,6 +2,6 @@
 #ifndef ROMANO_HPP_
 #define ROMANO_HPP_
 
-int romano_para_arabico();
+int romano_para_arabico(const char* romano);
 
 #endif  // ROMANO_H_
