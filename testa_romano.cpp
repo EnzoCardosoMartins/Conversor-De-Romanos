@@ -18,6 +18,10 @@ TEST(ConversaoRomano, AlgarismoSimplesL) {
     EXPECT_EQ(romano_para_arabico("L"), 50);
 }
 
+TEST(ConversaoRomano, AlgarismoSimplesC) {
+    EXPECT_EQ(romano_para_arabico("C"), 100);
+}
+
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
