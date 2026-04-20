@@ -6,9 +6,13 @@ int romano_para_arabico(const std::string& romano) {
 
     int num=0;
 
-    for (int i=0; i< (int) romano.length(); i++) {
+    for (int i=0; i < (int) romano.length(); i++) {
 
-        num += conversor_simples(romano[i]);
+        int atual = conversor_simples(romano[i]);
+        int prox = (i+1 < (int) romano.length()) ? conversor_simples(romano[i+1]) : 0;
+
+        if(atual < prox) num -= atual;
+        else num += atual;
 
     }
 
