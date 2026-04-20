@@ -4,6 +4,7 @@
 
 int romano_para_arabico(const std::string& romano) {
 
+    if(romano.empty()) return -1;
 
     int num=0;
     int cont=0;
