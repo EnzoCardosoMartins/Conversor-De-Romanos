@@ -67,6 +67,18 @@ TEST(ConversaoRomano, AlgarismoRepetidoMMMM) {
     EXPECT_EQ(romano_para_arabico("MMMM"), -1);
 }
 
+TEST(ConversaoRomano, AlgarismoRepetidoVV) {
+    EXPECT_EQ(romano_para_arabico("VV"), -1);
+}
+
+TEST(ConversaoRomano, AlgarismoRepetidoLL) {
+    EXPECT_EQ(romano_para_arabico("LL"), -1);
+}
+
+TEST(ConversaoRomano, AlgarismoRepetidoDD) {
+    EXPECT_EQ(romano_para_arabico("DD"), -1);
+}
+
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();

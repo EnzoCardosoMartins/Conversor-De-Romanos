@@ -21,7 +21,7 @@ int romano_para_arabico(const std::string& romano) {
 
         if((romano[i] == 'I' || romano[i] == 'X' || romano[i] == 'C' || romano[i] == 'M') && cont > 3){
             return -1;
-        }
+        } 
 
         if(atual < prox) num -= atual;
         else num += atual;
