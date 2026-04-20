@@ -42,6 +42,11 @@ TEST(ConversaoRomano, AlgarismoCompostoMMM) {
     EXPECT_EQ(romano_para_arabico("MMM"), 3000);
 }
 
+TEST(ConversaoRomano, AlgarismoCompostoMCMXCIV) {
+    EXPECT_EQ(romano_para_arabico("MCMXCIV"), 1994);
+}
+
+
 
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
