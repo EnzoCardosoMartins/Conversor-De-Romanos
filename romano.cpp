@@ -19,10 +19,19 @@ int romano_para_arabico(const std::string& romano) {
             cont=1;
         }
 
-        if(!validacao(romano[i], cont)) return -1;  
+        if(!validacao(romano[i], cont)) return -1; 
+        
+        if(atual < prox){
 
-        if(atual < prox) num -= atual;
-        else num += atual;
+            if(!subtracao_valida(romano[i], romano[i+1])){
+                return -1;
+            }
+
+            num-=atual;
+
+        } else {
+            num+=atual;
+        }
 
         ant = romano[i];
     }
@@ -53,4 +62,10 @@ bool validacao(char c, int cont){
 
 }
 
-
+bool subtracao_valida(char atual, char prox) {
+    if (atual == 'I') return (prox == 'V' || prox == 'X');
+    if (atual == 'X') return (prox == 'L' || prox == 'C');
+    if (atual == 'C') return (prox == 'D' || prox == 'M');
+    
+    return false; 
+}
