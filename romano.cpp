@@ -56,6 +56,8 @@ int romano_para_arabico(const std::string& romano) {
 
     }
 
+    if(num>3000) return -1;
+
     return num;
 }
 
