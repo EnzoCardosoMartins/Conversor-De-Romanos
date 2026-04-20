@@ -5,5 +5,6 @@
 
 int romano_para_arabico(const std::string& romano);
 int conversor_simples(char c);
+bool validacao(char c, int cont);
 
 #endif  // ROMANO_HPP_

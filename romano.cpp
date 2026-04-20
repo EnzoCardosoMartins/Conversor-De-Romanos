@@ -19,11 +19,7 @@ int romano_para_arabico(const std::string& romano) {
             cont=1;
         }
 
-        if((romano[i] == 'I' || romano[i] == 'X' || romano[i] == 'C' || romano[i] == 'M') && cont > 3){
-            return -1;
-        } else if((romano[i] == 'V' || romano[i] == 'L' || romano[i] == 'D') && cont > 1){
-            return -1;
-        }
+        if(!validacao(romano[i], cont)) return -1;  
 
         if(atual < prox) num -= atual;
         else num += atual;
@@ -43,4 +39,16 @@ int conversor_simples(char c){
     else if (c == 'D') return 500;
     else if (c == 'M') return 1000;
     else return -1;
+}
+
+bool validacao(char c, int cont){
+
+    if((c == 'I' || c == 'X' || c == 'C' || c == 'M') && cont > 3){
+        return false;
+    } else if((c == 'V' || c == 'L' || c == 'D') && cont > 1){
+        return false;
+    }
+
+    return true;
+
 }
