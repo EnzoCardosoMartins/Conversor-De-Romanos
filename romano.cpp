@@ -23,7 +23,7 @@ int romano_para_arabico(const std::string& romano) {
         
         if(atual < prox){
 
-            if(!subtracao_valida(romano[i], romano[i+1])){
+            if(!subtracao_valida(romano[i], romano[i+1]) || romano[i] == ant){
                 return -1;
             }
 
