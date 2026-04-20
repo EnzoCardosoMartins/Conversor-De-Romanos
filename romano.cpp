@@ -7,6 +7,7 @@ int romano_para_arabico(const std::string& romano) {
     int num=0;
     int cont=0;
     char ant='\0';
+    int limite = 4000;
 
     for (int i=0; i < (int) romano.length(); i++) {
 
@@ -27,13 +28,27 @@ int romano_para_arabico(const std::string& romano) {
                 return -1;
             }
 
-            num-=atual;
+            int valor_par = prox - atual;
+
+            if (atual >= limite) return -1;
+
+            num+=valor_par;
+            ant = romano[i+1];
+            limite = atual-1;
+            i++;
 
         } else {
+            if (atual > limite) return -1;
             num+=atual;
+
+            if (atual == 5 || atual == 50 || atual == 500) {
+                limite = atual - 1;
+            } else {
+                limite = atual;
+            }
+            ant = romano[i];
         }
 
-        ant = romano[i];
     }
 
     return num;
