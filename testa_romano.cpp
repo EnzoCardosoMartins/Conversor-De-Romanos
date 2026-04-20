@@ -30,6 +30,10 @@ TEST(ConversaoRomano, AlgarismoSimplesM) {
     EXPECT_EQ(romano_para_arabico("M"), 1000);
 }
 
+TEST(ConversaoRomano, AlgarismoCompostoII) {
+    EXPECT_EQ(romano_para_arabico("II"), 2);
+}
+
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
