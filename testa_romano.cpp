@@ -107,6 +107,10 @@ TEST(ConversaoRomano, VAZIO2) {
     EXPECT_EQ(romano_para_arabico(" "), -1);
 }
 
+TEST(ConversaoRomano, LIMITE) {
+    EXPECT_EQ(romano_para_arabico("MMMI"), -1);
+}
+
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
