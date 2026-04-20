@@ -50,6 +50,7 @@ TEST(ConversaoRomano, AlgarismoCompostoMMDCCCLXXXVIII) {
     EXPECT_EQ(romano_para_arabico("MMDCCCLXXXVIII"), 2888);
 }
 
+
 TEST(ConversaoRomano, AlgarismoRepetidoIIII) {
     EXPECT_EQ(romano_para_arabico("IIII"), -1);
 }

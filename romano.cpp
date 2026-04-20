@@ -5,15 +5,28 @@
 int romano_para_arabico(const std::string& romano) {
 
     int num=0;
+    int cont=0;
+    char ant='\0';
 
     for (int i=0; i < (int) romano.length(); i++) {
 
         int atual = conversor_simples(romano[i]);
         int prox = (i+1 < (int) romano.length()) ? conversor_simples(romano[i+1]) : 0;
 
+        if(romano[i] == ant){
+            cont++;
+        } else{
+            cont=1;
+        }
+
+        if((romano[i] == 'I' || romano[i] == 'X' || romano[i] == 'C' || romano[i] == 'M') && cont > 3){
+            return -1;
+        }
+
         if(atual < prox) num -= atual;
         else num += atual;
 
+        ant = romano[i];
     }
 
     return num;
