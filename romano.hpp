@@ -4,4 +4,4 @@
 
 int romano_para_arabico(const char* romano);
 
-#endif  // ROMANO_H_
+#endif  // ROMANO_HPP_

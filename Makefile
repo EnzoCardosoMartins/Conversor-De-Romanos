@@ -43,8 +43,8 @@ cppcheck:
 
 # 4. Verificação de estilo com cpplint
 cpplint:
-	cpplint --filter=-runtime/references romano.hpp romano.cpp testa_romano.cpp
-
+	cpplint --filter=-build/include_subdir romano.cpp romano.hpp testa_romano.cpp
+	
 # 5. Verificação dinâmica de memória com Valgrind 
 valgrind: all
 	valgrind --leak-check=full --show-leak-kinds=all ./$(TARGET)
