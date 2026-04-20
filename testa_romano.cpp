@@ -119,6 +119,30 @@ TEST(ConversaoRomano, SEQUENCIA2) {
     EXPECT_EQ(romano_para_arabico("XCX"), -1);
 }
 
+TEST(ConversaoRomano, SubtracaoInvalidaVLD) {
+    EXPECT_EQ(romano_para_arabico("VX"), -1);
+    EXPECT_EQ(romano_para_arabico("LC"), -1);
+    EXPECT_EQ(romano_para_arabico("DM"), -1);
+}
+
+TEST(ConversaoRomano, SubtracaoLongoAlcance) {
+    EXPECT_EQ(romano_para_arabico("IM"), -1);
+    EXPECT_EQ(romano_para_arabico("ID"), -1);
+    EXPECT_EQ(romano_para_arabico("XD"), -1);
+    EXPECT_EQ(romano_para_arabico("XM"), -1);
+}
+
+TEST(ConversaoRomano, ConsistenciaPosSubtracao) {
+    EXPECT_EQ(romano_para_arabico("IVI"), -1);
+    EXPECT_EQ(romano_para_arabico("XLX"), -1);
+    EXPECT_EQ(romano_para_arabico("CDC"), -1);
+}
+
+TEST(ConversaoRomano, CaracteresEspeciais) {
+    EXPECT_EQ(romano_para_arabico("XI 2"), -1);
+    EXPECT_EQ(romano_para_arabico("V.I"), -1);
+    EXPECT_EQ(romano_para_arabico("M@"), -1);
+}
 
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);

@@ -3,66 +3,30 @@
 #include <string>
 
 int romano_para_arabico(const std::string& romano) {
+    if (romano.empty()) return -1;
 
-    if(romano.empty()) return -1;
-
-    int num=0;
-    int cont=0;
-    char ant='\0';
-    int limite = 4000;
+    int num = 0;    // Numero convertido
+    int cont = 0;   // Contador de repeticao
+    char ant = '\0';    // Algarismo anterior
+    int limite = 4000;  // Limite de conversao do Projeto
 
     for (int i=0; i < (int) romano.length(); i++) {
+        int atual = conversor_simples(romano[i]);   // Algarismo sendo analisado
 
-        int atual = conversor_simples(romano[i]);
-
-        if(atual == -1) return -1;
+        if (atual == -1) return -1;
 
         int prox = (i+1 < (int) romano.length()) ? conversor_simples(romano[i+1]) : 0;
 
-        if(romano[i] == ant){
-            cont++;
-        } else{
-            cont=1;
-        }
-
-        if(!validacao(romano[i], cont)) return -1; 
-        
-        if(atual < prox){
-
-            if(!subtracao_valida(romano[i], romano[i+1]) || romano[i] == ant){
-                return -1;
-            }
-
-            int valor_par = prox - atual;
-
-            if (atual >= limite) return -1;
-
-            num+=valor_par;
-            ant = romano[i+1];
-            limite = atual-1;
-            i++;
-
-        } else {
-            if (atual > limite) return -1;
-            num+=atual;
-
-            if (atual == 5 || atual == 50 || atual == 500) {
-                limite = atual - 1;
-            } else {
-                limite = atual;
-            }
-            ant = romano[i];
-        }
-
+        cont = (romano[i] == ant) ? (cont + 1) : (1);   // verifica repeticao
+        if (!validacao(romano[i], cont)) return -1;
+        if (!processar_logica(romano, i, num, limite, ant, atual, prox)) return -1;
     }
-
-    if(num>3000) return -1;
-
-    return num;
+    return (num > 3000) ? -1 : num;
 }
 
-int conversor_simples(char c){
-    switch(c){
+// Verifica apenas uma casa do numero
+int conversor_simples(char c) {
+    switch (c) {
         case 'I': return 1;
         case 'V': return 5;
         case 'X': return 10;
@@ -74,22 +38,41 @@ int conversor_simples(char c){
     }
 }
 
-bool validacao(char c, int cont){
-
-    if((c == 'I' || c == 'X' || c == 'C' || c == 'M') && cont > 3){
+// Validacao de repeticao
+bool validacao(char c, int cont) {
+    if ((c == 'I' || c == 'X' || c == 'C' || c == 'M') && cont > 3) {
         return false;
-    } else if((c == 'V' || c == 'L' || c == 'D') && cont > 1){
+    } else if ((c == 'V' || c == 'L' || c == 'D') && cont > 1) {
         return false;
     }
-
     return true;
-
 }
 
+// Verificacao de subtracao valida
 bool subtracao_valida(char atual, char prox) {
     if (atual == 'I') return (prox == 'V' || prox == 'X');
     if (atual == 'X') return (prox == 'L' || prox == 'C');
     if (atual == 'C') return (prox == 'D' || prox == 'M');
-    
-    return false; 
+    return false;
+}
+
+// Processa Logica de Hierarquia
+bool processar_logica(const std::string& romano, int& i, int& num, int& limite, char& ant, int atual, int prox) {
+    if (atual < prox) {
+        if (!subtracao_valida(romano[i], romano[i+1]) || romano[i] == ant) {
+            return false;
+        }
+        int valor_par = prox - atual;
+        if (atual >= limite) return false;
+        num += valor_par;
+        ant = romano[i+1];
+        limite = atual-1;
+        i++;
+    } else {
+        if (atual > limite) return false;
+        num += atual;
+        limite = (atual == 5 || atual == 50 || atual == 500) ? atual - 1 : atual;
+        ant = romano[i];
+    }
+    return true;
 }

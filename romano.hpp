@@ -6,6 +6,7 @@
 int romano_para_arabico(const std::string& romano);
 int conversor_simples(char c);
 bool validacao(char c, int cont);
-bool subtracao_valida(char atual, char prox) ;
+bool subtracao_valida(char atual, char prox);
+bool processar_logica(const std::string& romano, int& i, int& num, int& limite, char& ant, int atual, int prox);
 
 #endif  // ROMANO_HPP_
