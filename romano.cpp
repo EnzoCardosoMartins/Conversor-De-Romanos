@@ -1,13 +1,23 @@
 // Copyright 2026 Enzo Cardoso Martins
 #include "romano.hpp"
+#include <bits/stdc++.h>
 
-int romano_para_arabico(const char* romano) {
-    if (romano[0] == 'I') return 1;
-    else if (romano[0] == 'V') return 5;
-    else if (romano[0] == 'X') return 10;
-    else if (romano[0] == 'L') return 50;
-    else if (romano[0] == 'C') return 100;
-    else if (romano[0] == 'D') return 500;
-    else if (romano[0] == 'M') return 1000;
-    return -1;
+int romano_para_arabico(const std::string& romano) {
+
+    int num=0;
+
+    for (int i=0; i< (int) romano.length(); i++) {
+
+        if (romano[i] == 'I') num += 1;
+        else if (romano[i] == 'V') num += 5;
+        else if (romano[i] == 'X') num += 10;
+        else if (romano[i] == 'L') num += 50;
+        else if (romano[i] == 'C') num += 100;
+        else if (romano[i] == 'D') num += 500;
+        else if (romano[i] == 'M') num += 1000;
+        else return -1;
+
+    }
+
+    return num;
 }
