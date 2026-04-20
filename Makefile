@@ -1,7 +1,7 @@
 # Variáveis de Compilação
 CXX = g++
 # Flags: C++11, warnings ativados, símbolos de depuração e flags de cobertura obrigatórias
-CXXFLAGS = -std=c++11 -Wall -Wextra -g -fprofile-arcs -ftest-coverage
+CXXFLAGS = -std=c++17 -Wall -Wextra -g -fprofile-arcs -ftest-coverage
 # Bibliotecas do Google Test e Threads
 LDFLAGS = -lgtest -lgtest_main -lpthread
 
