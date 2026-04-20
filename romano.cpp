@@ -8,5 +8,6 @@ int romano_para_arabico(const char* romano) {
     else if (romano[0] == 'L') return 50;
     else if (romano[0] == 'C') return 100;
     else if (romano[0] == 'D') return 500;
+    else if (romano[0] == 'M') return 1000;
     return -1;
 }
