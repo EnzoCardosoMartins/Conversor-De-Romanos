@@ -144,6 +144,23 @@ TEST(ConversaoRomano, CaracteresEspeciais) {
     EXPECT_EQ(romano_para_arabico("M@"), -1);
 }
 
+TEST(ConversaoRomano, LetrasMinusculasSimples) {
+    EXPECT_EQ(romano_para_arabico("i"), 1);
+    EXPECT_EQ(romano_para_arabico("v"), 5);
+    EXPECT_EQ(romano_para_arabico("x"), 10);
+}
+
+TEST(ConversaoRomano, LetrasMinusculasCompostas) {
+    EXPECT_EQ(romano_para_arabico("ix"), 9);
+    EXPECT_EQ(romano_para_arabico("mcmxciv"), 1994);
+}
+
+TEST(ConversaoRomano, LetrasCasoMisto) {
+    EXPECT_EQ(romano_para_arabico("Iv"), 4);
+    EXPECT_EQ(romano_para_arabico("mCm"), 1900);
+    EXPECT_EQ(romano_para_arabico("XciX"), 99);
+}
+
 int main(int argc, char **argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
