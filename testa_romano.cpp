@@ -46,6 +46,9 @@ TEST(ConversaoRomano, AlgarismoCompostoMCMXCIV) {
     EXPECT_EQ(romano_para_arabico("MCMXCIV"), 1994);
 }
 
+TEST(ConversaoRomano, AlgarismoCompostoMMDCCCLXXXVIII) {
+    EXPECT_EQ(romano_para_arabico("MMDCCCLXXXVIII"), 2888);
+}
 
 
 int main(int argc, char **argv) {
